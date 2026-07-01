@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Pengenalan dan Eksplorasi Cahaya - Kelas V - SDN 3 Jetis</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          display: ['"Baloo 2"', 'cursive'],
+          body: ['Nunito', 'sans-serif'],
+        },
+        colors: {
+          sun: { light: '#FFE8A3', DEFAULT: '#FFB627', dark: '#E89B0C' },
+          sky: { light: '#CFF3F7', DEFAULT: '#34C0D9', dark: '#1E96AC' },
+          coral: { light: '#FFD3CE', DEFAULT: '#FF6B5D', dark: '#E14A3B' },
+          leaf: { light: '#D8F3E4', DEFAULT: '#4CAF7D', dark: '#357A57' },
+          navy: { DEFAULT: '#1E2A4A', light: '#2E3E66', deep: '#141D33' },
+          cream: '#FFFBF0',
+        },
+        borderRadius: {
+          'xl2': '1.75rem',
+        },
+        boxShadow: {
+          soft: '0 8px 24px -8px rgba(30,42,74,0.25)',
+          card: '0 4px 14px -4px rgba(30,42,74,0.15)',
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  body { font-family: 'Nunito', sans-serif; background-color:#FFFBF0; }
+  h1,h2,h3,h4,.font-display { font-family: 'Baloo 2', cursive; }
+
+  /* Animated sun rays background flair */
+  .ray-bg {
+    background: radial-gradient(circle at 15% -10%, rgba(255,182,39,0.35), transparent 45%),
+                radial-gradient(circle at 110% 10%, rgba(52,192,217,0.25), transparent 40%);
+  }
+
+  .card-detail {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s ease, opacity 0.35s ease, padding 0.35s ease;
+    opacity: 0;
+  }
+  .card-detail.open {
+    max-height: 800px;
+    opacity: 1;
+  }
+
+  .chevron { transition: transform 0.3s ease; }
+  .chevron.rotate { transform: rotate(180deg); }
+
+  .tab-btn.active {
+    background: #1E2A4A;
+    color: #FFB627;
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    60% { transform: scale(1.06); opacity: 1; }
+    100% { transform: scale(1); }
+  }
+  @keyframes shakeX {
+    0%,100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+  .anim-correct { animation: bounceIn 0.45s ease; }
+  .anim-wrong { animation: shakeX 0.5s ease; }
+
+  .opt-btn:disabled { cursor: not-allowed; }
+
+  .dot { transition: all 0.3s ease; }
+
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-thumb { background: #FFB627; border-radius: 10px; }
+
+  .view-fade { animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(8px);} to {opacity:1; transform: translateY(0);} }
+
+  img.fallback-broken { display:none; }
+</style>
+</head>
+
+<body class="text-navy">
+
+<!-- ===================== HEADER ===================== -->
+<header class="sticky top-0 z-40 bg-navy shadow-soft">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <img src="LogoJ3.png" alt="Logo SDN 3 Jetis"
+           class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-white object-cover border-2 border-sun shadow-card"
+           onerror="this.onerror=null; this.outerHTML='<div class=\'w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-sun flex items-center justify-center text-navy font-display font-bold text-xl border-2 border-white shadow-card\'>J3</div>';">
+      <div class="leading-tight">
+        <h1 class="font-display font-bold text-sun text-base sm:text-xl">Media Pengenalan dan Eksplorasi Cahaya</h1>
+        <p class="text-sky-light text-xs sm:text-sm text-sky font-semibold">Kelas V &bull; SDN 3 Jetis</p>
+      </div>
+    </div>
+
+    <nav class="flex gap-2 bg-navy-light/60 p-1.5 rounded-full">
+      <button id="nav-belajar" onclick="switchView('belajar')"
+        class="tab-btn active font-display font-semibold text-sm sm:text-base px-4 sm:px-5 py-2 rounded-full transition-colors text-white">
+        📖 Ruang Belajar
+      </button>
+      <button id="nav-kuis" onclick="switchView('kuis')"
+        class="tab-btn font-display font-semibold text-sm sm:text-base px-4 sm:px-5 py-2 rounded-full transition-colors text-white">
+        🎯 Tantangan Kuis
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="ray-bg py-8 sm:py-10 px-4 text-center border-b-4 border-sun-light">
+  <div class="max-w-3xl mx-auto">
+    <span class="inline-block bg-sun text-navy font-display font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-card mb-3">✨ Ayo Jelajahi Dunia Cahaya!</span>
+    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy mb-2">Kenapa Kita Bisa Melihat Pelangi & Bayangan?</h2>
+    <p class="text-sm sm:text-base text-navy-light font-semibold">Pelajari sifat-sifat cahaya dari yang paling sederhana sampai yang paling seru, lalu uji kehebatanmu di Tantangan Kuis!</p>
+  </div>
+</section>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+
+  <!-- ===================== VIEW: RUANG BELAJAR ===================== -->
+  <section id="view-belajar" class="view-fade">
+
+    <!-- LEVEL MUDAH -->
+    <div class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-full bg-sun-light flex items-center justify-center shadow-card">
+          <svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="4" fill="#E89B0C"/><g stroke="#E89B0C" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/></g></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-navy">Level Mudah</h3>
+          <p class="text-xs sm:text-sm text-navy-light font-semibold">Mengenal cahaya di sekitar kita</p>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="grid-mudah"></div>
+    </div>
+
+    <!-- LEVEL SEDANG -->
+    <div class="mb-10">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-full bg-sky-light flex items-center justify-center shadow-card">
+          <svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="4" fill="#1E96AC"/><g stroke="#1E96AC" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/></g></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-navy">Level Sedang</h3>
+          <p class="text-xs sm:text-sm text-navy-light font-semibold">Sifat-sifat cahaya yang unik</p>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="grid-sedang"></div>
+    </div>
+
+    <!-- LEVEL SULIT -->
+    <div class="mb-6">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-coral via-sun to-sky-dark flex items-center justify-center shadow-card">
+          <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="12" cy="12" r="4" fill="#fff"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="23"/><line x1="1" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="23" y2="12"/><line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/><line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/><line x1="19.8" y1="4.2" x2="17.7" y2="6.3"/><line x1="6.3" y1="17.7" x2="4.2" y2="19.8"/></g></svg>
+        </div>
+        <div>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-navy">Level Sulit</h3>
+          <p class="text-xs sm:text-sm text-navy-light font-semibold">Cahaya dalam kehidupan & teknologi</p>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="grid-sulit"></div>
+    </div>
+
+  </section>
+
+  <!-- ===================== VIEW: TANTANGAN KUIS ===================== -->
+  <section id="view-kuis" class="hidden view-fade">
+
+    <!-- Papan Skor -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-navy text-white rounded-2xl px-5 py-4 mb-6 shadow-soft">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🏆</span>
+        <div>
+          <p class="text-[11px] uppercase tracking-wide text-sun font-bold">Skor Kamu</p>
+          <p id="score-display" class="font-display font-extrabold text-2xl">0</p>
+        </div>
+      </div>
+      <div id="progress-dots" class="flex gap-2"></div>
+    </div>
+
+    <!-- Kartu Soal -->
+    <div id="quiz-question-card" class="bg-white rounded-xl2 shadow-card p-5 sm:p-7 border-2 border-sun-light">
+      <p id="quiz-progress-text" class="text-xs font-bold text-sky-dark mb-2">Soal 1 dari 5</p>
+      <h3 id="quiz-question-text" class="font-display font-bold text-lg sm:text-xl text-navy mb-5"></h3>
+      <div id="quiz-options" class="grid gap-3"></div>
+      <p id="quiz-feedback" class="mt-4 font-bold text-sm sm:text-base"></p>
+      <div class="mt-5 text-right">
+        <button id="btn-next" onclick="nextQuestion()" disabled
+          class="hidden font-display font-bold bg-sky text-white px-6 py-2.5 rounded-full shadow-card hover:bg-sky-dark transition disabled:opacity-40">
+          Lanjut ➜
+        </button>
+      </div>
+    </div>
+
+    <!-- Kartu Hasil -->
+    <div id="quiz-result-card" class="hidden bg-white rounded-xl2 shadow-card p-6 sm:p-10 text-center border-2 border-sun-light">
+      <div id="result-emoji" class="text-6xl mb-3">🎉</div>
+      <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-navy mb-1">Kuis Selesai!</h3>
+      <p id="result-message" class="text-navy-light font-semibold mb-4"></p>
+      <p class="font-display font-extrabold text-5xl text-sun-dark mb-1"><span id="result-score">0</span><span class="text-2xl text-navy-light">/100</span></p>
+      <p class="text-sm text-navy-light font-semibold mb-6">Jawaban benar: <span id="result-correct">0</span> dari 5 soal</p>
+      <button onclick="resetQuiz()"
+        class="font-display font-bold bg-coral text-white px-8 py-3 rounded-full shadow-card hover:bg-coral-dark transition text-lg">
+        🔄 Main Lagi
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="bg-navy-deep text-white mt-10">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+    <div class="flex items-center gap-3">
+      <img src="fotoUM.png" alt="Foto Pengembang"
+           class="w-11 h-11 rounded-full object-cover border-2 border-sun"
+           onerror="this.onerror=null; this.outerHTML='<div class=\'w-11 h-11 rounded-full bg-sun flex items-center justify-center text-navy font-display font-bold border-2 border-white\'>👩‍🏫</div>';">
+      <div>
+        <p class="text-xs text-sky font-bold uppercase tracking-wide">Dikembangkan oleh</p>
+        <p class="font-display font-bold text-sm sm:text-base">Ummi Tamami, S.Pd.</p>
+      </div>
+    </div>
+    <p class="text-xs text-white/60 font-semibold">Media Pembelajaran IPAS &bull; Pengenalan dan Eksplorasi Cahaya &bull; SDN 3 Jetis &copy; 2026</p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   DATA MATERI
+========================================================= */
+const materi = {
+  mudah: [
+    {
+      icon: "☀️", title: "Apa Itu Cahaya?",
+      teaser: "Kenapa kita bisa melihat benda di sekitar kita?",
+      detail: "Cahaya adalah energi yang memancar dan membuat mata kita bisa melihat benda-benda di sekitar. Tanpa cahaya, semua akan terlihat gelap gulita, seperti di dalam ruangan tertutup rapat tanpa lampu.",
+      contoh: "Contohnya: saat kamu masuk ke kamar gelap, kamu tidak bisa melihat apa-apa sampai lampu dinyalakan. Begitu lampu menyala, cahaya lampu membantu matamu melihat seisi kamar."
+    },
+    {
+      icon: "💡", title: "Sumber-Sumber Cahaya",
+      teaser: "Benda apa saja yang bisa menghasilkan cahaya sendiri?",
+      detail: "Sumber cahaya adalah benda yang dapat menghasilkan cahayanya sendiri. Sumber cahaya dibedakan menjadi dua: sumber cahaya alami (dari alam) dan sumber cahaya buatan (dibuat manusia).",
+      contoh: "Contoh sumber cahaya alami: matahari dan kunang-kunang. Contoh sumber cahaya buatan: lampu senter, lilin, dan layar televisi."
+    },
+    {
+      icon: "➡️", title: "Cahaya Merambat Lurus",
+      teaser: "Ke arah mana cahaya bergerak dari sumbernya?",
+      detail: "Cahaya selalu merambat (bergerak) menurut garis lurus, tidak berbelok-belok, kecuali jika ada sesuatu yang menghalanginya. Sifat ini disebut cahaya merambat lurus.",
+      contoh: "Contohnya: cahaya lampu senter yang disorotkan di ruangan gelap akan membentuk garis lurus. Cahaya matahari yang masuk lewat celah jendela juga terlihat lurus seperti garis cahaya."
+    }
+  ],
+  sedang: [
+    {
+      icon: "🪞", title: "Pemantulan Cahaya (Refleksi)",
+      teaser: "Kenapa kita bisa melihat wajah kita di cermin?",
+      detail: "Pemantulan cahaya (refleksi) terjadi ketika cahaya mengenai permukaan benda yang licin dan mengkilap, lalu cahaya tersebut dipantulkan kembali. Ada dua jenis pemantulan: pemantulan teratur (di permukaan rata seperti cermin) dan pemantulan baur (di permukaan kasar).",
+      contoh: "Contohnya: saat kamu bercermin, cahaya dari wajahmu mengenai permukaan cermin yang licin lalu dipantulkan kembali ke matamu, sehingga kamu bisa melihat bayangan wajahmu."
+    },
+    {
+      icon: "🥤", title: "Pembiasan Cahaya (Refraksi)",
+      teaser: "Kenapa sedotan dalam gelas terlihat bengkok?",
+      detail: "Pembiasan cahaya (refraksi) adalah peristiwa pembelokan arah rambat cahaya saat melewati dua medium (zat) yang berbeda kerapatannya, misalnya dari udara ke air atau sebaliknya.",
+      contoh: "Contohnya: sedotan atau pensil yang dimasukkan ke dalam gelas berisi air akan terlihat patah atau bengkok. Padahal sedotan itu tetap lurus, hanya cahaya yang dibelokkan saat masuk dari udara ke air."
+    },
+    {
+      icon: "🪟", title: "Cahaya Menembus Benda Bening",
+      teaser: "Kenapa kita bisa melihat lewat kaca jendela?",
+      detail: "Cahaya dapat menembus benda bening (transparan), yaitu benda yang dapat dilewati cahaya dengan mudah. Benda bening berbeda dengan benda gelap yang tidak dapat ditembus cahaya sehingga membentuk bayangan.",
+      contoh: "Contohnya: kaca jendela dan air jernih adalah benda bening yang bisa ditembus cahaya, sehingga kita bisa melihat pemandangan di luar jendela. Sedangkan tembok adalah benda gelap yang membuat bayangan di baliknya."
+    }
+  ],
+  sulit: [
+    {
+      icon: "🌈", title: "Penguraian Cahaya (Dispersi)",
+      teaser: "Dari mana asalnya warna-warni pelangi?",
+      detail: "Penguraian cahaya (dispersi) adalah peristiwa terurainya cahaya putih menjadi berbagai warna cahaya (spektrum warna: merah, jingga, kuning, hijau, biru, nila, ungu). Cahaya matahari sebenarnya adalah gabungan dari banyak warna.",
+      contoh: "Contohnya: pelangi muncul setelah hujan karena cahaya matahari diuraikan oleh titik-titik air hujan di udara. Peristiwa serupa juga terjadi saat cahaya matahari melewati prisma kaca."
+    },
+    {
+      icon: "👓", title: "Cahaya dan Alat Optik",
+      teaser: "Bagaimana mata dan kamera bisa 'melihat'?",
+      detail: "Alat optik adalah alat yang bekerja memanfaatkan sifat-sifat cahaya, seperti pemantulan dan pembiasan, untuk membantu manusia melihat dengan lebih baik.",
+      contoh: "Contohnya: mata manusia menangkap cahaya yang masuk lewat lensa mata untuk melihat. Kacamata membantu membiaskan cahaya bagi orang yang penglihatannya kurang jelas, dan kamera menangkap cahaya untuk membentuk gambar foto."
+    },
+    {
+      icon: "🌍", title: "Manfaat Cahaya dalam Kehidupan",
+      teaser: "Apa saja peran cahaya bagi makhluk hidup?",
+      detail: "Cahaya, terutama cahaya matahari, sangat penting bagi kehidupan di bumi. Cahaya membantu tumbuhan berfotosintesis, menerangi aktivitas manusia, serta dimanfaatkan dalam berbagai teknologi.",
+      contoh: "Contohnya: tumbuhan menggunakan cahaya matahari untuk membuat makanan sendiri melalui fotosintesis. Manusia memanfaatkan cahaya untuk penerangan rumah, panel surya penghasil listrik, dan lampu lalu lintas untuk mengatur kendaraan."
+    }
+  ]
+};
+
+function renderMateri() {
+  const levelConfig = {
+    mudah: { grid: 'grid-mudah', badge: 'bg-sun-light text-navy', border: 'border-sun-light hover:border-sun' },
+    sedang:{ grid: 'grid-sedang', badge: 'bg-sky-light text-sky-dark', border: 'border-sky-light hover:border-sky' },
+    sulit: { grid: 'grid-sulit', badge: 'bg-coral-light text-coral-dark', border: 'border-coral-light hover:border-coral' }
+  };
+
+  Object.keys(materi).forEach(level => {
+    const cfg = levelConfig[level];
+    const container = document.getElementById(cfg.grid);
+    materi[level].forEach((item, idx) => {
+      const cardId = `card-${level}-${idx}`;
+      const card = document.createElement('div');
+      card.className = `bg-white rounded-xl2 shadow-card border-2 ${cfg.border} transition-colors overflow-hidden`;
+      card.innerHTML = `
+        <button onclick="toggleCard('${cardId}')" class="w-full text-left p-5 flex items-start gap-3">
+          <span class="text-3xl leading-none">${item.icon}</span>
+          <span class="flex-1">
+            <span class="block font-display font-bold text-base sm:text-lg text-navy">${item.title}</span>
+            <span class="block text-xs sm:text-sm text-navy-light font-semibold mt-0.5">${item.teaser}</span>
+          </span>
+          <svg id="chev-${cardId}" class="chevron w-5 h-5 mt-1 flex-shrink-0 text-navy-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="${cardId}" class="card-detail px-5">
+          <div class="pb-5 pt-1 border-t border-cream">
+            <p class="text-xs font-bold uppercase tracking-wide mt-3 mb-1 text-navy-light">📘 Penjelasan</p>
+            <p class="text-sm text-navy leading-relaxed">${item.detail}</p>
+            <p class="text-xs font-bold uppercase tracking-wide mt-3 mb-1 ${cfg.badge} inline-block px-2 py-0.5 rounded-full">💡 Contoh Nyata</p>
+            <p class="text-sm text-navy leading-relaxed mt-1">${item.contoh}</p>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+  });
+}
+
+function toggleCard(cardId) {
+  const detail = document.getElementById(cardId);
+  const chev = document.getElementById('chev-' + cardId);
+  detail.classList.toggle('open');
+  chev.classList.toggle('rotate');
+}
+
+/* =========================================================
+   NAVIGASI SPA
+========================================================= */
+function switchView(view) {
+  document.getElementById('view-belajar').classList.toggle('hidden', view !== 'belajar');
+  document.getElementById('view-kuis').classList.toggle('hidden', view !== 'kuis');
+  document.getElementById('nav-belajar').classList.toggle('active', view === 'belajar');
+  document.getElementById('nav-kuis').classList.toggle('active', view === 'kuis');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* =========================================================
+   DATA KUIS
+========================================================= */
+const quizData = [
+  {
+    q: "Apa sumber cahaya alami terbesar bagi bumi kita?",
+    options: ["Lampu senter", "Matahari", "Lilin", "Api unggun"],
+    correct: 1,
+    fun: "Matahari adalah sumber cahaya alami yang menerangi seluruh bumi setiap hari! ☀️"
+  },
+  {
+    q: "Bagaimana arah rambat cahaya jika tidak ada penghalang?",
+    options: ["Berbelok-belok", "Melingkar", "Merambat lurus", "Zig-zag"],
+    correct: 2,
+    fun: "Betul! Cahaya selalu merambat lurus, itulah kenapa sorot senter tampak seperti garis lurus."
+  },
+  {
+    q: "Peristiwa munculnya bayangan kita di depan cermin disebut...",
+    options: ["Pembiasan", "Pemantulan", "Penguraian", "Perambatan"],
+    correct: 1,
+    fun: "Tepat! Cermin memantulkan cahaya sehingga kita bisa melihat bayangan diri sendiri."
+  },
+  {
+    q: "Pensil yang dicelupkan ke gelas berisi air akan terlihat bengkok. Peristiwa ini disebut...",
+    options: ["Pemantulan", "Pembiasan", "Penguraian", "Sumber cahaya"],
+    correct: 1,
+    fun: "Keren! Itu namanya pembiasan cahaya, karena cahaya dibelokkan saat pindah dari udara ke air."
+  },
+  {
+    q: "Pelangi terjadi karena cahaya matahari mengalami peristiwa...",
+    options: ["Pemantulan oleh cermin", "Penguraian warna oleh titik-titik air", "Pembiasan oleh kaca jendela", "Perambatan lurus di udara"],
+    correct: 1,
+    fun: "Hebat! Titik-titik air hujan menguraikan cahaya matahari menjadi warna-warni pelangi."
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let correctCount = 0;
+let answered = false;
+
+function renderDots() {
+  const wrap = document.getElementById('progress-dots');
+  wrap.innerHTML = '';
+  quizData.forEach((_, i) => {
+    const dot = document.createElement('span');
+    dot.className = 'dot w-3 h-3 rounded-full ' + (i < currentQ ? 'bg-leaf' : i === currentQ ? 'bg-sun' : 'bg-white/30');
+    wrap.appendChild(dot);
+  });
+}
+
+function renderQuestion() {
+  answered = false;
+  const data = quizData[currentQ];
+  document.getElementById('quiz-progress-text').textContent = `Soal ${currentQ + 1} dari ${quizData.length}`;
+  document.getElementById('quiz-question-text').textContent = data.q;
+  document.getElementById('quiz-feedback').textContent = '';
+  document.getElementById('quiz-feedback').className = 'mt-4 font-bold text-sm sm:text-base';
+  document.getElementById('btn-next').classList.add('hidden');
+
+  const optWrap = document.getElementById('quiz-options');
+  optWrap.innerHTML = '';
+  data.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn text-left font-semibold text-sm sm:text-base bg-cream border-2 border-sun-light rounded-2xl px-4 py-3 hover:border-sun hover:bg-sun-light/40 transition';
+    btn.innerHTML = `<span class="inline-block w-6 h-6 rounded-full bg-white border-2 border-navy-light text-navy text-xs font-bold text-center leading-5 mr-2">${String.fromCharCode(65+i)}</span>${opt}`;
+    btn.onclick = () => selectAnswer(i, btn);
+    optWrap.appendChild(btn);
+  });
+
+  renderDots();
+  document.getElementById('quiz-question-card').classList.remove('hidden');
+  document.getElementById('quiz-result-card').classList.add('hidden');
+}
+
+function selectAnswer(i, btnEl) {
+  if (answered) return;
+  answered = true;
+  const data = quizData[currentQ];
+  const allBtns = document.querySelectorAll('#quiz-options .opt-btn');
+  allBtns.forEach(b => b.disabled = true);
+
+  const feedback = document.getElementById('quiz-feedback');
+
+  if (i === data.correct) {
+    score += 20;
+    correctCount += 1;
+    btnEl.classList.add('bg-leaf-light', 'border-leaf', 'anim-correct');
+    feedback.textContent = '✅ Benar! ' + data.fun;
+    feedback.classList.add('text-leaf-dark');
+  } else {
+    btnEl.classList.add('bg-coral-light', 'border-coral', 'anim-wrong');
+    allBtns[data.correct].classList.add('bg-leaf-light', 'border-leaf');
+    feedback.textContent = '❌ Belum tepat. ' + data.fun;
+    feedback.classList.add('text-coral-dark');
+  }
+
+  document.getElementById('score-display').textContent = score;
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.classList.remove('hidden');
+  nextBtn.disabled = false;
+  nextBtn.textContent = currentQ === quizData.length - 1 ? 'Lihat Hasil 🏁' : 'Lanjut ➜';
+}
+
+function nextQuestion() {
+  currentQ += 1;
+  if (currentQ >= quizData.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('quiz-question-card').classList.add('hidden');
+  const resultCard = document.getElementById('quiz-result-card');
+  resultCard.classList.remove('hidden');
+  document.getElementById('result-score').textContent = score;
+  document.getElementById('result-correct').textContent = correctCount;
+
+  const emoji = document.getElementById('result-emoji');
+  const msg = document.getElementById('result-message');
+  if (score >= 80) {
+    emoji.textContent = '🌟';
+    msg.textContent = 'Hebat sekali! Kamu benar-benar Ahli Cahaya!';
+  } else if (score >= 60) {
+    emoji.textContent = '😄';
+    msg.textContent = 'Bagus! Sedikit lagi kamu jadi Ahli Cahaya, terus belajar ya!';
+  } else {
+    emoji.textContent = '💪';
+    msg.textContent = 'Tidak apa-apa, yuk pelajari lagi materinya di Ruang Belajar!';
+  }
+
+  renderDots();
+  document.querySelectorAll('#progress-dots .dot').forEach(d => d.className = 'dot w-3 h-3 rounded-full bg-leaf');
+}
+
+function resetQuiz() {
+  currentQ = 0;
+  score = 0;
+  correctCount = 0;
+  document.getElementById('score-display').textContent = '0';
+  document.getElementById('quiz-result-card').classList.add('hidden');
+  renderQuestion();
+}
+
+/* =========================================================
+   INIT
+========================================================= */
+renderMateri();
+renderQuestion();
+</script>
+
+</body>
+</html>
